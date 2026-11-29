@@ -4,7 +4,15 @@ A small web app that answers natural-language questions about an uploaded image,
 using the pre-trained **Salesforce/blip-vqa-base** vision-language model behind a Gradio UI.
 
 ## Demo
-![screenshot](screenshots/ui.png)
+
+**User Interface:**
+![UI](screenshots/ui.png)
+
+**Example 1:**
+![Example 1](screenshots/qa_1.png)
+
+**Example 2:**
+![Example 2](screenshots/qa_2.png)
 
 ## How to run
 ```bash
