@@ -6,13 +6,13 @@ using the pre-trained **Salesforce/blip-vqa-base** vision-language model behind 
 ## Demo
 
 **User Interface:**
-![UI](screenshots/ui.png)
+![UI](ui.png)
 
 **Example 1:**
-![Example 1](screenshots/qa_1.png)
+![Example 1](qa_1.png)
 
 **Example 2:**
-![Example 2](screenshots/qa_2.png)
+![Example 2](qa_2.png)
 
 ## How to run
 ```bash
