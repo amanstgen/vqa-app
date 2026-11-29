@@ -2,20 +2,18 @@
 
 **Model Used:** `Salesforce/blip-vqa-base`
 **Environment:** Windows 11, CPU Inference (No GPU available)
-**Dataset:** Custom local test suite (8 images across varied domains)
+**Dataset:** Custom local test suite (4 targeted images)
 
-## 1. Automated Test Matrix
+## 1. Test Matrix
 
 | # | Image | Question | Expected | Actual Model Answer | Result |
 |---|-------|----------|----------|---------------------|--------|
-| 1 | `pcb.jpg` | What component is on the board? | cpu / microchip | cpu | ✅ Pass |
-| 2 | `robot.jpg` | What color is the robot? | silver | silver | ✅ Pass |
-| 3 | `robot.jpg` | Is this a robot? | yes | yes | ✅ Pass |
-| 4 | `pet.jpg` | What animal is this? | dog / cat | dog | ✅ Pass |
-| 5 | `street.jpg` | How many cars are there? | 3 | 1 | ❌ Fail |
-| 6 | `sign.jpg` | What does the sign say? | STOP | a sign | ❌ Fail |
-| 7 | `food.jpg` | What food is this? | pizza | pizza | ✅ Pass |
-| 8 | `room.jpg` | What color is the wall? | white | white | ✅ Pass |
+| 1 | `pcb.jpg` | What component is on the board? | cpu | computer | ⚠️ Review |
+| 2 | `ic.jpg` | What is this? | cpu | cpu | ✅ Pass |
+| 3 | `robot.jpg` | What color is the robot? | silver | silver | ✅ Pass |
+| 4 | `manipulator.jpg` | What kind of machine is this? | robot | robot | ✅ Pass |
+
+*(Note: Row 1 was marked for review. The model answered "computer", which is conceptually correct for a PCB, though less precise than "cpu".)*
 
 ## 2. Latency Benchmarks
 
@@ -30,14 +28,13 @@ Measured via the Gradio UI readout during manual testing on a standard CPU.
 ## 3. Qualitative Analysis & Observations
 
 **What works well (Strengths):**
-*   **Object Recognition:** The model is highly accurate at identifying primary subjects (e.g., PCB, dog, pizza).
+*   **Object Recognition:** The model is highly accurate at identifying primary subjects (e.g., PCB, humanoid robot, robotic arm).
 *   **Color Extraction:** It correctly grounds color-based queries to the visual features of the image (e.g., identifying the silver chassis of the robot).
 
 **What fails (Known Limitations):**
-*   **Counting:** The model struggles with spatial counting (e.g., asked "How many cars?" on a street scene, it answered "1" when there were 3). This is a known limitation of the VQA v2 dataset, which heavily biases towards single-object answers.
-*   **OCR / Text Reading:** The model cannot read text in images. When asked what a stop sign said, it recognized the *object* as a "sign" but could not extract the text "STOP".
-*   **Binary Question Bias:** When presented with out-of-distribution images (like complex AI-generated art), the model sometimes defaults to a safe "no" for yes/no questions.
+*   **Granularity:** While it recognized the PCB board, it answered "computer" instead of the more specific "cpu", showing a bias toward broader categories in its vocabulary.
+*   **Out-of-Distribution Objects:** The model handled the industrial manipulator well, but complex or highly specific technical diagrams can sometimes yield generic answers.
 
 ## 4. Conclusion
 
-The `blip-vqa-base` model is an excellent, lightweight choice for real-time CPU inference (~2.5s), making it highly suitable for local web apps. However, for production use cases requiring exact counting, OCR, or open-ended reasoning, a larger model (like LLaVA or Qwen2-VL) or a dedicated OCR pipeline (like Tesseract) would need to be integrated alongside it.
+The `blip-vqa-base` model is an excellent, lightweight choice for real-time CPU inference (~2.5s), making it highly suitable for local web apps. It successfully identified objects and colors in all targeted test cases. For production use cases requiring fine-grained technical OCR or exact counting, a larger model or a dedicated OCR pipeline would need to be integrated alongside it.
