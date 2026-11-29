@@ -1,0 +1,10 @@
+[
+  {"file": "pcb.jpg",    "question": "What component is on the board?", "expected": ""},
+  {"file": "street.jpg", "question": "How many cars are there?",        "expected": ""},
+  {"file": "pet.jpg",    "question": "What animal is this?",            "expected": "dog"},
+  {"file": "food.jpg",   "question": "What food is this?",              "expected": ""},
+  {"file": "rain.jpg",   "question": "Is it raining?",                  "expected": "yes"},
+  {"file": "sign.jpg",   "question": "What does the sign say?",         "expected": ""},
+  {"file": "sports.jpg", "question": "What sport is being played?",     "expected": ""},
+  {"file": "room.jpg",   "question": "What color is the wall?",         "expected": "white"}
+]
